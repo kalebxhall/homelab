@@ -56,6 +56,7 @@ flowchart LR
 ## Troubleshooting Highlights
 
 | Issue | Cause | Resolution |
+|-------|-------|------------|
 | OptiPlex unreachable (100% packet loss / Lost carrier) | Faulty Ethernet patch cable between MacBook Pro bridge and OptiPlex NIC | Replaced patch cable |
 | Broadcom Wi-Fi unavailable on MacBook Pro after Linux Mint install | Proprietary wl driver needed offline installation and conflicting open-source modules blacklisted | Installed broadcom-sta-dkms / bcmwl-kernel-source offline and reloaded wl kernel module |
 | Interrupted apt / dpkg lock on initial server setup | Package manager interrupted during early update cycle | Recovered package state with sudo dpkg --configure -a before installing Docker Engine |
