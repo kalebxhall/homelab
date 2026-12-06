@@ -8,7 +8,7 @@ Jump to [Architecture](#architecture) · [Hardware & Nodes](#hardware--nodes) ·
 
 ## Architecture
 
-Services stay completely off the public internet—no router port forwarding is used [span_7](start_span)[span_7](end_span). All administration and media streaming run over an encrypted WireGuard overlay mesh (`Tailscale`) [span_8](start_span)[span_8](end_span).
+Services stay completely off the public internet—no router port forwarding is used. All administration and media streaming run over an encrypted WireGuard overlay mesh (`Tailscale`).
 
 ```mermaid
 flowchart LR
@@ -24,6 +24,7 @@ flowchart LR
 ### OptiPlex 390
 
 | Component | Spec |
+|-----------|------|
 | CPU | Intel Core i5-2400 (4 cores, 3.1 GHz, 95W TDP) |
 | RAM | 4 GB DDR3 (1 x 4 GB planned upgrade to 2 x 4 GB) |
 | Storage | 240 GB Kingston SSD (SATA) |
@@ -32,6 +33,7 @@ flowchart LR
 ### MacBook Pro 7,1
 
 | Component | Spec |
+|-----------|------|
 | CPU | Intel Core 2 Duo P8600 (2 cores, 2.6 GHz, 25W TDP) |  
 | RAM | 4 GB DDR3 ( 2 x 2 GB plan to max out at 2 x 8 GB) |
 | Storage | 250 GB Toshiba HDD (ATA) |
@@ -42,6 +44,7 @@ flowchart LR
 ## Services
 
 | Service | Description |
+|---------|-------------|
 | Grafana | Dashboards, visualization |
 | Docker | Container runtime & Docker Compose orchestration |
 | Prometheus | Time-series metrics scraping & storage |
