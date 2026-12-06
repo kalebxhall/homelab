@@ -14,7 +14,7 @@ Services stay completely off the public internet—no router port forwarding is 
 flowchart LR
     MBA["M3 MacBook Air<br/>(Admin Workstation · SSH)"] -- "Tailscale Mesh" --> MB["2010 MacBook Pro (mintbook)<br/>(Linux Mint · Wi-Fi to Ethernet Bridge)"]
     MB -- "Ethernet Bridge" --> OPT["Dell OptiPlex 390 SFF (optiplex-lab1)<br/>(Ubuntu Server · Docker Engine)"]
-    OPT --- JEL["Docker: Jellyfin<br/>(Mesh-Only Access)"]
+    OPT --- JEL["Docker: Jellyfin<br/>(Mesh-Only Access)"]```
 
 ---
 
