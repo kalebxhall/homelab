@@ -12,9 +12,10 @@ Services stay completely off the public internet—no router port forwarding is 
 
 ```mermaid
 flowchart LR
-    MBA["M3 MacBook Air<br/>(Admin Workstation · SSH)"] -- "Tailscale Mesh" --> MB["2010 MacBook Pro (mintbook)<br/>(Linux Mint · Wi-Fi to Ethernet Bridge)"]
+    MBA["M3 MacBook Air<br/>(Admin Workstation · SSH)"] -- "Tailscale Mesh" --> MB["MacBook Pro 7,1 (mintbook)<br/>(Linux Mint · Secondary Lab Node & Uplink)"]
     MB -- "Ethernet Bridge" --> OPT["Dell OptiPlex 390 SFF (optiplex-lab1)<br/>(Ubuntu Server · Docker Engine)"]
     OPT --- JEL["Docker: Jellyfin<br/>(Mesh-Only Access)"]
+    OPT --- MON["Docker: Prometheus & Grafana<br/>(Metrics & Dashboards)"]
 ```
 
 ---
