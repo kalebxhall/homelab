@@ -71,3 +71,25 @@ Jump to [Entry 01: MintBook Pro Bring-Up](#entry-01--mintbook-pro-bring-up-netwo
   2. **Credential Hygiene:**
      * Rotated the initial Grafana admin password directly inside the Grafana web UI after first login so active credentials are not left in plain-text YAML files.
 
+---
+
+### Entry 06 — Uptime Kuma Deployment & `optiplex-lab1` Memory Upgrade
+* **Node:** `optiplex-lab1` (Dell OptiPlex 390 SFF — Core i5-2400, upgraded to 8 GB DDR3 [2×4 GB], 240 GB Kingston SSD, Ubuntu 26.04.1 LTS Server)
+* **Objective:** Deploy lightweight service uptime monitoring in Docker and expand host memory capacity on the core server.
+* **Configuration:**
+  * Deployed **Uptime Kuma** in Docker with persistent host storage mounted to `/app/data` (default embedded SQLite database, `kuma.db`).
+  * Configured Telegram alert routing to the dedicated `uptime-alerts` topic via group chat ID and `message_thread_id`.
+  * Upgraded `optiplex-lab1` RAM from 4 GB (1×4 GB) to **8 GB DDR3 (2×4 GB)** and verified memory recognition via `free -h` and container status via `docker ps`.
+* **Operational Notes:**
+  * Containers are stopped cleanly via `docker compose down` prior to offline database backups or host shutdowns to prevent SQLite corruption.
+
+---
+
+### Entry 07 — New Node Addition: Dell OptiPlex 9020 (Proxmox Staging)
+* **Node:** Dell OptiPlex 9020 (4th Gen Intel Core i5 vPro, 8 GB DDR3 [2×4 GB] base, Linux Mint pre-installed, AMD Radeon HD 8490 1 GB DDR3)
+* **Objective:** Add a third hardware node to the homelab to serve as a dedicated Proxmox virtualization host alongside `optiplex-lab1` and `mintbook`.
+* **Hardware Staging:**
+  * Installed `2×8 GB` DDR3 sticks alongside the existing `2×4 GB` sticks to bring the node to **24 GB total RAM** in matched dual-channel slots (with 1×4 GB spare set aside).
+  * Identified included low-profile **AMD Radeon HD 8490** (`P/N 71219811H0G`) for evaluation/removal in favour of integrated Intel HD Graphics 4600 (Intel Quick Sync) to reduce idle power draw.
+  * Pending dedicated SATA SSD boot drive installation and Proxmox VE OS provisioning.
+
