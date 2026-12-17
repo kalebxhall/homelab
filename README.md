@@ -27,9 +27,19 @@ flowchart LR
 | Component | Spec |
 |-----------|------|
 | CPU | Intel Core i5-2400 (4 cores, 3.1 GHz, 95W TDP) |
-| RAM | 4 GB DDR3 (1 x 4 GB planned upgrade to 2 x 4 GB) |
+| RAM | 8 GB DDR3 |
 | Storage | 240 GB Kingston SSD (SATA) |
 | OS | Ubuntu 26.04.1 LTS Server |
+
+### Optiplex 9020 (New node not yet configured)
+
+| Component | Spec |
+|-----------|------|
+| CPU | Intel Core i5-4570 (4 cores, 3.2 GHz, 84W TDP) |  
+| RAM | 24 GB DDR3 ( 2 x 4 GB, 2 x 8GB, with plans to max out at 32GB) |
+| Storage | Yet to confirm (HDD, but looking to replace for a SSD |
+| OS | Currently running Linux Mint 22.3 (Will be converted into a Proxmox Node |
+
 
 ### MacBook Pro 7,1
 
