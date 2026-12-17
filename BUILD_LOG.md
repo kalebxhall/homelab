@@ -2,7 +2,7 @@
 
 Chronological record of hardware provisioning, network bridging, container deployments, monitoring, and fault resolutions across `optiplex-lab1` and `mintbook`.
 
-Jump to [Entry 01: MintBook Pro Bring-Up](#entry-01--mintbook-pro-bring-up-network-bridge--headless-config) · [Entry 02: OptiPlex 390 Server](#entry-02--optiplex-390-ubuntu-server-provisioning--link-recovery) · [Entry 03: Tailscale & Jellyfin](#entry-03--tailscale-zero-trust-mesh--jellyfin-deployment) · [Entry 04: Outage Maintenance Drill](#entry-04--planned-power-outage-shutdown--recovery-drill) · [Entry 05: Prometheus & Grafana](#entry-05--observability-stack-prometheus-node-exporter--grafana)
+Jump to [Entry 01: MintBook Pro Bring-Up](#entry-01--mintbook-pro-bring-up-network-bridge--headless-config) · [Entry 02: OptiPlex 390 Server](#entry-02--optiplex-390-ubuntu-server-provisioning--link-recovery) · [Entry 03: Tailscale & Jellyfin](#entry-03--tailscale-zero-trust-mesh--jellyfin-deployment) · [Entry 04: Outage Maintenance Drill](#entry-04--planned-power-outage-shutdown--recovery-drill) · [Entry 05: Prometheus & Grafana](#entry-05--observability-stack-prometheus-node-exporter--grafana) · [Entry 06: Uptime Kuma & RAM Upgrade](#entry-06--uptime-kuma-deployment--optiplex-lab1-memory-upgrade) · [Entry 07: OptiPlex 9020 Node Addition](#entry-07--new-node-addition-dell-optiplex-9020-proxmox-staging)
 
 ---
 
