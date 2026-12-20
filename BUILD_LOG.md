@@ -2,7 +2,7 @@
 
 Chronological record of hardware provisioning, network bridging, container deployments, monitoring, and fault resolutions across `optiplex-lab1` and `mintbook`.
 
-Jump to [Entry 01: MintBook Pro Bring-Up](#entry-01--mintbook-pro-bring-up-network-bridge--headless-config) · [Entry 02: OptiPlex 390 Server](#entry-02--optiplex-390-ubuntu-server-provisioning--link-recovery) · [Entry 03: Tailscale & Jellyfin](#entry-03--tailscale-zero-trust-mesh--jellyfin-deployment) · [Entry 04: Outage Maintenance Drill](#entry-04--planned-power-outage-shutdown--recovery-drill) · [Entry 05: Prometheus & Grafana](#entry-05--observability-stack-prometheus-node-exporter--grafana) · [Entry 06: Uptime Kuma & RAM Upgrade](#entry-06--uptime-kuma-deployment--optiplex-lab1-memory-upgrade) · [Entry 07: OptiPlex 9020 Node Addition](#entry-07--new-node-addition-dell-optiplex-9020-proxmox-staging)
+Jump to [Entry 01: MintBook Pro Bring-Up](#entry-01--mintbook-pro-bring-up-network-bridge--headless-config) · [Entry 02: OptiPlex 390 Server](#entry-02--optiplex-390-ubuntu-server-provisioning--link-recovery) · [Entry 03: Tailscale & Jellyfin](#entry-03--tailscale-zero-trust-mesh--jellyfin-deployment) · [Entry 04: Outage Maintenance Drill](#entry-04--planned-power-outage-shutdown--recovery-drill) · [Entry 05: Prometheus & Grafana](#entry-05--observability-stack-prometheus-node-exporter--grafana) · [Entry 06: Uptime Kuma & RAM Upgrade](#entry-06--uptime-kuma-deployment--optiplex-lab1-memory-upgrade) · [Entry 07: OptiPlex 9020 Node Addition](#entry-07--new-node-addition-dell-optiplex-9020-proxmox-staging) · [Entry 08: SIEM-Prep Stack](#entry-08-—SIEM-Prep-Stack-(`dozzle`,-`alertmanager`,-`syslog-ng`))
 
 ---
 
@@ -93,3 +93,15 @@ Jump to [Entry 01: MintBook Pro Bring-Up](#entry-01--mintbook-pro-bring-up-netwo
   * Identified included low-profile **AMD Radeon HD 8490** (`P/N 71219811H0G`) for evaluation/removal in favour of integrated Intel HD Graphics 4600 (Intel Quick Sync) to reduce idle power draw.
   * Pending dedicated SATA SSD boot drive installation and Proxmox VE OS provisioning.
 
+---
+
+### Entry 08 — SIEM-Prep Stack (`dozzle`, `alertmanager`, `syslog-ng`)
+* **Node:** `optiplex-lab1` (Dell OptiPlex 390 SFF — Ubuntu 26.04.1 LTS Server, 8 GB DDR3, 240 GB SSD)
+* **Objective:** Stand up lightweight, portable log-viewing, alert-routing, and syslog-sink containers in an isolated `~/siem-prep/` Compose stack ahead of a future Proxmox / SIEM VM migration.
+* **Configuration:**
+  * Deployed `amir20/dozzle:latest` (`8080/tcp`) for browser-based live container log inspection.
+  * Deployed `quay.io/prometheus/alertmanager:latest` (`127.0.0.1:9093/tcp`) with placeholder webhook routing (`alertmanager.yml`).
+  * Deployed `balabit/syslog-ng:latest` (`514/udp+tcp`) writing incoming host logs to `./logs/${HOST}.log`.
+* **Verification & Issue:**
+  * Confirmed all three containers reached healthy/up states, Alertmanager `/healthy` returned `OK`, and a `logger` smoke test created `~/siem-prep/logs/optiplex-lab1.log`.
+  * Hit `Permission denied` reading `optiplex-lab1.log` as a non-root user because the container creates files as `root:root` (`-rw-------`); resolved via `sudo` inspection (with optional `perm(0644)` in `syslog-ng.conf` for non-sudo reads).
