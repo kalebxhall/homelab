@@ -40,7 +40,7 @@ Jump to [Entry 01: MintBook Pro Bring-Up](#entry-01--mintbook-pro-bring-up-netwo
 * **Nodes:** `optiplex-lab1`, `mintbook`, and 2024 M3 MacBook Air (Admin Workstation)
 * **Objective:** Connect all nodes over an encrypted private overlay network with zero router port forwarding and deploy containerized media streaming.
 * **Configuration:**
-  * Installed Tailscale across all three machines so SSH (`22/tcp`) and web UIs run exclusively over `tailscale0` (`<tailscale-ip>`).
+  * Installed Tailscale across all three machines so SSH (`22/tcp`) and web UIs run exclusively over `tailscale0` (`<TAILSCALE_IP>`).
   * Installed Docker Engine and the Docker Compose plugin on `optiplex-lab1`.
   * Created persistent host bind-mount directories (`~/jellyfin/config`, `~/jellyfin/cache`, `~/jellyfin/media`) and deployed Jellyfin (`8096/tcp`) via `docker compose up -d`.
 * **Verification:** Confirmed remote SSH administration and Jellyfin playback from the M3 MacBook Air over Tailscale with the home router's port-forwarding table completely empty.
