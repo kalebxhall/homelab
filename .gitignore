@@ -3,9 +3,25 @@
 *.env
 *.key
 *.pem
+*.crt
 id_ed25519*
 docker-compose.yml
+docker-compose.override.yml
+compose.override.yml
+
+# Logs & local databases
+logs/
+*.log
+*.db
+*.sqlite*
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
 
 # macOS clutter
 .DS_Store
+**/.DS_Store
 ._*
