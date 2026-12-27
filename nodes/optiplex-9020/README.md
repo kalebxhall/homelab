@@ -1,6 +1,6 @@
 # `optiplex-9020` *(Staged / Planned)*
 
-**Role:** Planned dedicated Proxmox VE virtualization host and isolated lab sandbox.
+**Role:** Planned dedicated Proxmox VE virtualization host and isolated cybersecurity/monitoring sandbox.
 
 > [!NOTE]
 > This node is **staged hardware only**—Proxmox VE and enterprise sandbox VMs have not been installed yet.
@@ -20,8 +20,16 @@
 
 ---
 
+## Planned Lab Design
+
+- **Isolated enterprise sandbox:** Run multiple simulated enterprise user/workstation VMs inside Proxmox to practice controlled attack scenarios, log collection, and defensive monitoring.
+- **SIEM / monitoring integration:** Migrate or expand the `siem-prep` stack into a dedicated VM (evaluating Wazuh / centralized syslog & alert routing) once provisioned.
+
+---
+
 ## Planned Steps
 
 - [ ] Install dedicated SATA SSD boot drive
 - [ ] Provision Proxmox VE
-- [ ] Migrate `siem-prep` / SIEM lab VM experiments into an isolated sandbox
+- [ ] Build isolated internal network bridge / VLANs for sandbox VMs
+- [ ] Deploy simulated enterprise user VMs + defensive monitoring / SIEM stack
