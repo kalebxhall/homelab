@@ -1,0 +1,10 @@
+groups:
+  - name: host_alerts
+    rules:
+      - alert: RootDiskSpaceLow
+        expr: (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) < 0.15
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Root filesystem under 15% free on {{ $labels.instance }}"

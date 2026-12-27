@@ -1,0 +1,5 @@
+# Sanitized snippet for /etc/systemd/logind.conf on mintbook
+# Allows lid-closed headless operation without suspending.
+[Login]
+HandleLidSwitch=ignore
+HandleLidSwitchExternalPower=ignore

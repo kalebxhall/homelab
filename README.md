@@ -2,7 +2,7 @@
 
 **Multi-node Linux homelab built on repurposed hardware, Docker Compose, and a private Tailscale mesh.**
 
-Jump to [Architecture](#architecture) · [Hardware & Nodes](#hardware--nodes) · [Services & Status](#services--status) · [Troubleshooting Highlights](#troubleshooting-highlights) · [Build Log](./BUILD_LOG.md)
+Jump to [Architecture](#architecture) · [Nodes & Templates](#nodes--templates) · [Services & Status](#services--status) · [Troubleshooting Highlights](#troubleshooting-highlights) · [Build Log](./BUILD_LOG.md)
 
 ---
 
@@ -19,6 +19,20 @@ flowchart LR
     OPT --- SIEM["SIEM-Prep Stack<br/>(Dozzle · Alertmanager · syslog-ng)"]
     P90["Dell OptiPlex 9020<br/>(Staged · Planned Proxmox VE)"] -. "Planned" .- MBA
 ```
+
+---
+
+## Nodes & Templates
+
+Each node has its own folder under [`nodes/`](./nodes/) with specs, host notes, and sanitized `.example` templates (no real secrets, `.env` files, or Tailscale IPs).
+
+| Node | Folder | Role | Status |
+| :--- | :--- | :--- | :--- |
+| **`optiplex-390`** (`optiplex-lab1`) | [`nodes/optiplex-390/`](./nodes/optiplex-390/) | Dell OptiPlex 390 SFF — Ubuntu 26.04.1 LTS Server & Docker host | Active |
+| **`mintbook`** | [`nodes/mintbook/`](./nodes/mintbook/) | MacBook Pro 7,1 — Linux Mint 22.3 bridge & companion node | Active |
+| **`optiplex-9020`** | [`nodes/optiplex-9020/`](./nodes/optiplex-9020/) | Dell OptiPlex 9020 — staged for Proxmox VE sandbox | Staged / Planned |
+
+**Cross-node runbooks:** [`runbooks/power-outage-drill.md`](./runbooks/power-outage-drill.md)
 
 ---
 
